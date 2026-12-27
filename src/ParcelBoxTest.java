@@ -20,4 +20,12 @@ public class ParcelBoxTest {
         ArrayList<StandardParcel> list = testBox.getAllParcels();
         Assertions.assertTrue(list.contains(standardParcel));
     }
+    @Test
+    public void shouldAddParcelIfWeightEqualsMaxWeight() {
+        StandardParcel standardParcel = new StandardParcel("lorem ipsum", 40, "addy", 12);
+        ParcelBox<StandardParcel> testBox = new ParcelBox<>(40);
+        testBox.addParcel(standardParcel);
+        ArrayList<StandardParcel> list = testBox.getAllParcels();
+        Assertions.assertTrue(list.contains(standardParcel));
+    }
 }

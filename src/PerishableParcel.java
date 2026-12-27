@@ -8,7 +8,8 @@ public class PerishableParcel extends Parcel {
 
     public boolean isExpired(int currentDay) {
         int sendDay = getSendDay();
-        return  sendDay + timeToLive <= currentDay;
+        //исправил сравнение на строгое
+        return  sendDay + timeToLive < currentDay;
     }
 
     @Override

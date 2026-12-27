@@ -71,30 +71,36 @@ public class DeliveryApp {
         System.out.println("Укажите вес посылки:");
         int weight = Integer.parseInt(scanner.nextLine());
 
-        System.out.println("Укажите адрес отправки:");
+        System.out.println("Укажите адрес назначения:");
         String address = scanner.nextLine();
 
         System.out.println("Укажите день отправки:");
         int sendDay = Integer.parseInt(scanner.nextLine());
+        boolean isInBox;
 
         switch (parcelTypeChoice) {
             case 1:
                 StandardParcel addedStandardParcel = new StandardParcel(description, weight, address, sendDay);
-                allParcels.add(addedStandardParcel);
-                standardParcelBox.addParcel(addedStandardParcel);
+                isInBox = standardParcelBox.addParcel(addedStandardParcel);
+                if (isInBox) {
+                    allParcels.add(addedStandardParcel);
+                }
                 break;
             case 2:
                 FragileParcel addedFragileParcel = new FragileParcel(description, weight, address, sendDay);
-                allParcels.add(addedFragileParcel);
-                trackableParcels.add(addedFragileParcel);
-                fragileParcelBox.addParcel(addedFragileParcel);
+                isInBox = fragileParcelBox.addParcel(addedFragileParcel);
+                if (isInBox) {
+                    allParcels.add(addedFragileParcel);
+                }
                 break;
             case 3:
                 System.out.println("Укажите срок за который посылка испортится:");
                 int timeToLive = Integer.parseInt(scanner.nextLine());
                 PerishableParcel addedPerishableParcel = new PerishableParcel(description, weight, address, sendDay, timeToLive);
-                allParcels.add(addedPerishableParcel);
-                perishableParcelBox.addParcel(addedPerishableParcel);
+                isInBox = perishableParcelBox.addParcel(addedPerishableParcel);
+                if (isInBox) {
+                    allParcels.add(addedPerishableParcel);
+                }
                 break;
             default:
                 System.out.println("Неверный выбор.");
@@ -128,7 +134,7 @@ public class DeliveryApp {
         System.out.println("Выберите тип коробки:");
         System.out.println("1 — Со стандартными посылками");
         System.out.println("2 — С хрупкими посылками");
-        System.out.println("3 — Со скоропортящиимися посылками");
+        System.out.println("3 — Со скоропортящимися посылками");
 
         int boxTypeChoice = Integer.parseInt(scanner.nextLine());
 
