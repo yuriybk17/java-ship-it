@@ -2,6 +2,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+
+//Я честно понятия не имею как у меня создалась вторая ветка репозитория, но случилось что случилось. В первый раз сдал проект
+//именно в таком виде, но запушил её в ветку master вместо main
 public class DeliveryApp {
 
     private static final Scanner scanner = new Scanner(System.in);
