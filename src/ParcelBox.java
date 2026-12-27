@@ -13,9 +13,7 @@ public class ParcelBox<T extends Parcel> {
                 box.add(parcel);
             }
         }
-        public void getAllParcels() {
-            for(T parcel : box) {
-                System.out.println(parcel);
-            }
+        public ArrayList<T> getAllParcels() {
+            return box;
         }
 }
