@@ -131,13 +131,13 @@ public class DeliveryApp {
 
         switch (boxTypeChoice) {
             case 1:
-                standardParcelBox.getAllParcels();
+                System.out.println(standardParcelBox.getAllParcels());
                 break;
             case 2:
-                fragileParcelBox.getAllParcels();
+                System.out.println(fragileParcelBox.getAllParcels());
                 break;
             case 3:
-                perishableParcelBox.getAllParcels();
+                System.out.println(perishableParcelBox.getAllParcels());;
                 break;
             default:
                 System.out.println("Неверный выбор.");
