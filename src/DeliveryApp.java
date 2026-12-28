@@ -91,6 +91,7 @@ public class DeliveryApp {
                 isInBox = fragileParcelBox.addParcel(addedFragileParcel);
                 if (isInBox) {
                     allParcels.add(addedFragileParcel);
+                    trackableParcels.add(addedFragileParcel);
                 }
                 break;
             case 3:
